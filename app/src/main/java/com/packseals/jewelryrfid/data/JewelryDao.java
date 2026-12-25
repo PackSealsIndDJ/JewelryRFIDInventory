@@ -2,6 +2,7 @@ package com.packseals.jewelryrfid.data;
 
 import androidx.lifecycle.LiveData;
 import androidx.room.Dao;
+import androidx.room.Delete;
 import androidx.room.Insert;
 import androidx.room.Query;
 import androidx.room.Transaction;
@@ -19,6 +20,8 @@ public interface JewelryDao {
     @Update
     void updateItem(JewelryItem item);
 
+    @Delete
+    void deleteItem(JewelryItem item);
     @Query("SELECT * FROM jewelry_items ORDER BY createdAt DESC")
     LiveData<List<JewelryItem>> observeItems();
 
@@ -37,8 +40,8 @@ public interface JewelryDao {
     @Query("SELECT COUNT(*) FROM jewelry_items WHERE epc IS NOT NULL AND epc != ''")
     LiveData<Integer> observeTaggedCount();
 
-    @Query("SELECT COUNT(*) FROM inventory_observations WHERE sessionId = :sessionId AND epc = :epc")
-    int countObservation(long sessionId, String epc);
+    @Query("SELECT * FROM inventory_observations WHERE sessionId = :sessionId AND epc = :epc LIMIT 1")
+    InventoryObservation findObservation(long sessionId, String epc);
 
     @Insert
     long insertSession(InventorySession session);
@@ -51,6 +54,9 @@ public interface JewelryDao {
 
     @Insert
     long insertObservation(InventoryObservation observation);
+
+    @Update
+    void updateObservation(InventoryObservation observation);
 
     @Insert
     List<Long> insertObservations(List<InventoryObservation> observations);
@@ -66,6 +72,12 @@ public interface JewelryDao {
 
     @Query("SELECT DISTINCT epc FROM inventory_observations WHERE sessionId = :sessionId")
     List<String> getObservedEpcs(long sessionId);
+
+    @Query("SELECT COUNT(DISTINCT epc) FROM inventory_observations WHERE sessionId = :sessionId AND result != 'MISSING'")
+    int countUniqueEpcsRead(long sessionId);
+
+    @Query("SELECT COALESCE(SUM(readCount), 0) FROM inventory_observations WHERE sessionId = :sessionId AND result != 'MISSING'")
+    int countTotalReads(long sessionId);
 
     @Query("SELECT COUNT(*) FROM inventory_observations WHERE sessionId = :sessionId AND result = 'FOUND'")
     int countFound(long sessionId);

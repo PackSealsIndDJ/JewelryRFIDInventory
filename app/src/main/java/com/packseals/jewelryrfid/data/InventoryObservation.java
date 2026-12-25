@@ -15,5 +15,6 @@ public class InventoryObservation {
     public String epc = "";
     @NonNull
     public String result = "";
+    public int readCount = 1;
     public long observedAt;
 }

@@ -13,4 +13,6 @@ public class InventorySession {
     public int foundCount;
     public int missingCount;
     public int unexpectedCount;
+    public int uniqueEpcCount;
+    public int totalReadCount;
 }

@@ -142,7 +142,7 @@ public class ReportsActivity extends AppCompatActivity {
 
     private void writeCsv(OutputStream output, List<JewelryItem> items) throws Exception {
         StringBuilder csv = new StringBuilder(
-                "name,sku,category,purity,location,weightGrams,price,epc,stockStatus\n");
+                "name,sku,category,purity,location,weightGrams,price,epc,stockStatus,photoStatus\n");
         for (JewelryItem item : items) {
             csv.append(CsvCodec.encodeCell(item.name)).append(',')
                     .append(CsvCodec.encodeCell(item.sku)).append(',')
@@ -152,7 +152,9 @@ public class ReportsActivity extends AppCompatActivity {
                     .append(CsvCodec.encodeCell(String.format(Locale.US, "%.3f", item.weightGrams))).append(',')
                     .append(CsvCodec.encodeCell(String.format(Locale.US, "%.2f", item.price))).append(',')
                     .append(CsvCodec.encodeCell(item.epc)).append(',')
-                    .append(CsvCodec.encodeCell(item.stockStatus)).append('\n');
+                    .append(CsvCodec.encodeCell(item.stockStatus)).append(',')
+                    .append(CsvCodec.encodeCell(item.photoPath.isEmpty()
+                            ? "No photo" : "Stored locally; image not embedded")).append('\n');
         }
         output.write(csv.toString().getBytes(java.nio.charset.StandardCharsets.UTF_8));
     }
@@ -181,7 +183,7 @@ public class ReportsActivity extends AppCompatActivity {
 
     private void writeSessionCsv(OutputStream output, List<InventorySession> sessions) throws Exception {
         StringBuilder csv = new StringBuilder(
-                "sessionId,status,startedAt,endedAt,found,missing,unexpected\n");
+                "sessionId,status,startedAt,endedAt,found,missing,unexpected,uniqueEpcs,totalReads\n");
         for (InventorySession session : sessions) {
             csv.append(CsvCodec.encodeCell(Long.toString(session.id))).append(',')
                     .append(CsvCodec.encodeCell(session.status)).append(',')
@@ -189,7 +191,9 @@ public class ReportsActivity extends AppCompatActivity {
                     .append(CsvCodec.encodeCell(Long.toString(session.endedAt))).append(',')
                     .append(CsvCodec.encodeCell(Integer.toString(session.foundCount))).append(',')
                     .append(CsvCodec.encodeCell(Integer.toString(session.missingCount))).append(',')
-                    .append(CsvCodec.encodeCell(Integer.toString(session.unexpectedCount))).append('\n');
+                    .append(CsvCodec.encodeCell(Integer.toString(session.unexpectedCount))).append(',')
+                    .append(CsvCodec.encodeCell(Integer.toString(session.uniqueEpcCount))).append(',')
+                    .append(CsvCodec.encodeCell(Integer.toString(session.totalReadCount))).append('\n');
         }
         output.write(csv.toString().getBytes(java.nio.charset.StandardCharsets.UTF_8));
     }

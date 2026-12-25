@@ -96,32 +96,52 @@ public class InventoryActivity extends AppCompatActivity {
         recordButton.setEnabled(false);
         repository.execute(() -> {
             try {
-                if (repository.jewelryDao().countObservation(activeSessionId, epc) > 0) {
-                    runOnUiThread(() -> {
-                        notice.setText("This EPC was already recorded in this session.");
-                        recordButton.setEnabled(true);
-                    });
-                    return;
+                InventoryObservation observation =
+                        repository.jewelryDao().findObservation(activeSessionId, epc);
+                boolean repeatedRead = observation != null;
+                JewelryItem item = null;
+                if (repeatedRead) {
+                    observation.readCount++;
+                    observation.observedAt = System.currentTimeMillis();
+                    repository.jewelryDao().updateObservation(observation);
+                } else {
+                    item = repository.jewelryDao().findByEpc(epc);
+                    observation = new InventoryObservation();
+                    observation.sessionId = activeSessionId;
+                    observation.epc = epc;
+                    observation.result = item == null || !"IN_STOCK".equals(item.stockStatus)
+                            ? "UNEXPECTED" : "FOUND";
+                    observation.observedAt = System.currentTimeMillis();
+                    repository.jewelryDao().insertObservation(observation);
                 }
-                JewelryItem item = repository.jewelryDao().findByEpc(epc);
-                InventoryObservation observation = new InventoryObservation();
-                observation.sessionId = activeSessionId;
-                observation.epc = epc;
-                observation.result = item == null || !"IN_STOCK".equals(item.stockStatus)
-                        ? "UNEXPECTED" : "FOUND";
-                observation.observedAt = System.currentTimeMillis();
-                repository.jewelryDao().insertObservation(observation);
                 List<InventoryObservation> items =
                         repository.jewelryDao().getObservations(activeSessionId);
+                List<JewelryItem> catalog = repository.jewelryDao().getItems();
+                int uniqueEpcs = repository.jewelryDao().countUniqueEpcsRead(activeSessionId);
+                int totalReads = repository.jewelryDao().countTotalReads(activeSessionId);
+                int found = repository.jewelryDao().countFound(activeSessionId);
+                int unexpected = repository.jewelryDao().countUnexpected(activeSessionId);
+                Set<String> seen = new HashSet<>(repository.jewelryDao().getObservedEpcs(activeSessionId));
+                int provisionalMissing = 0;
+                for (JewelryItem catalogItem : catalog) {
+                    if ("IN_STOCK".equals(catalogItem.stockStatus)
+                            && catalogItem.epc != null && !catalogItem.epc.isEmpty()
+                            && !seen.contains(catalogItem.epc)) {
+                        provisionalMissing++;
+                    }
+                }
+                List<InventoryObservation> liveRows =
+                        withProvisionalItems(items, catalog, seen, activeSessionId);
+                String resultText = observation.result;
+                int unseenCount = provisionalMissing;
                 runOnUiThread(() -> {
                     epcInput.setText("");
-                    notice.setText(item == null
-                            ? "Recorded as unexpected: EPC is not registered in the catalog."
-                            : ("FOUND".equals(observation.result)
-                            ? "Recorded as found: " + item.name + "."
-                            : "Unexpected stock state for " + item.name + ": "
-                            + item.stockStatus.replace('_', ' ') + "."));
-                    renderObservations(items);
+                    notice.setText((repeatedRead ? "Repeated manual read counted. " : "Manual EPC recorded. ")
+                            + ("FOUND".equals(resultText) ? "Found." : "Unexpected."));
+                    summary.setText("Unique EPCs read: " + uniqueEpcs + " · total reads: " + totalReads
+                            + "\nFound: " + found + " · Not yet observed (provisional): "
+                            + unseenCount + " · Unexpected: " + unexpected);
+                    renderObservations(liveRows);
                     recordButton.setEnabled(true);
                 });
             } catch (Exception exception) {
@@ -154,6 +174,8 @@ public class InventoryActivity extends AppCompatActivity {
                 }
                 Set<String> seen = new HashSet<>(
                         repository.jewelryDao().getObservedEpcs(session.id));
+                int uniqueEpcs = repository.jewelryDao().countUniqueEpcsRead(session.id);
+                int totalReads = repository.jewelryDao().countTotalReads(session.id);
                 expected.removeAll(seen);
                 List<InventoryObservation> missing = new ArrayList<>();
                 for (String epc : expected) {
@@ -167,6 +189,8 @@ public class InventoryActivity extends AppCompatActivity {
                 session.foundCount = repository.jewelryDao().countFound(session.id);
                 session.unexpectedCount = repository.jewelryDao().countUnexpected(session.id);
                 session.missingCount = expected.size();
+                session.uniqueEpcCount = uniqueEpcs;
+                session.totalReadCount = totalReads;
                 session.endedAt = System.currentTimeMillis();
                 session.status = "CLOSED";
                 repository.jewelryDao().closeSession(session, missing);
@@ -176,7 +200,8 @@ public class InventoryActivity extends AppCompatActivity {
                 runOnUiThread(() -> {
                     activeSessionId = 0;
                     showSession(null);
-                    summary.setText("Session complete\nFound: " + session.foundCount
+                    summary.setText("Session complete · Unique EPCs read: " + uniqueEpcs
+                            + " · total reads: " + totalReads + "\nFound: " + session.foundCount
                             + "    Missing: " + session.missingCount
                             + "    Unexpected: " + session.unexpectedCount);
                     notice.setText("Comparison used the current catalog EPC list and manual observations.");
@@ -206,17 +231,58 @@ public class InventoryActivity extends AppCompatActivity {
             repository.execute(() -> {
                 List<InventoryObservation> rows =
                         repository.jewelryDao().getObservations(session.id);
-                runOnUiThread(() -> renderObservations(rows));
+                List<JewelryItem> catalog = repository.jewelryDao().getItems();
+                Set<String> seen = new HashSet<>(repository.jewelryDao().getObservedEpcs(session.id));
+                int uniqueEpcs = repository.jewelryDao().countUniqueEpcsRead(session.id);
+                int totalReads = repository.jewelryDao().countTotalReads(session.id);
+                int found = repository.jewelryDao().countFound(session.id);
+                int unexpected = repository.jewelryDao().countUnexpected(session.id);
+                int provisionalMissing = 0;
+                for (JewelryItem item : catalog) {
+                    if ("IN_STOCK".equals(item.stockStatus) && item.epc != null
+                            && !item.epc.isEmpty() && !seen.contains(item.epc)) {
+                        provisionalMissing++;
+                    }
+                }
+                List<InventoryObservation> displayRows =
+                        withProvisionalItems(rows, catalog, seen, session.id);
+                int unseenCount = provisionalMissing;
+                runOnUiThread(() -> {
+                    summary.setText("Unique EPCs read: " + uniqueEpcs + " · total reads: " + totalReads
+                            + "\nFound: " + found + " · Not yet observed (provisional): "
+                            + unseenCount + " · Unexpected: " + unexpected);
+                    renderObservations(displayRows);
+                });
             });
         }
+    }
+
+    private List<InventoryObservation> withProvisionalItems(
+            List<InventoryObservation> observed, List<JewelryItem> catalog,
+            Set<String> seen, long sessionId) {
+        List<InventoryObservation> display = new ArrayList<>(observed);
+        for (JewelryItem item : catalog) {
+            if ("IN_STOCK".equals(item.stockStatus) && item.epc != null
+                    && !item.epc.isEmpty() && !seen.contains(item.epc)) {
+                InventoryObservation provisional = new InventoryObservation();
+                provisional.sessionId = sessionId;
+                provisional.epc = item.epc;
+                provisional.result = "NOT YET OBSERVED";
+                provisional.readCount = 0;
+                display.add(provisional);
+            }
+        }
+        return display;
     }
 
     private void renderObservations(List<InventoryObservation> rows) {
         observations.removeAllViews();
         for (InventoryObservation row : rows) {
             TextView line = new TextView(this);
-            line.setText(row.result + "  ·  " + row.epc);
-            line.setTextColor("FOUND".equals(row.result) ? 0xFF276749 : 0xFF9B2C2C);
+            line.setText(row.result + "  ·  " + row.epc
+                    + (row.readCount > 0 ? "  ·  reads " + row.readCount : ""));
+            line.setTextColor("FOUND".equals(row.result) ? 0xFF276749
+                    : ("NOT YET OBSERVED".equals(row.result) ? 0xFF716A64 : 0xFF9B2C2C));
             line.setTextSize(14);
             line.setPadding(4, 12, 4, 12);
             observations.addView(line);
@@ -238,7 +304,8 @@ public class InventoryActivity extends AppCompatActivity {
                     "MMM d, yyyy HH:mm", session.startedAt).toString();
             String status = "OPEN".equals(session.status) ? "In progress"
                     : "Found " + session.foundCount + " · Missing " + session.missingCount
-                    + " · Unexpected " + session.unexpectedCount;
+                    + " · Unexpected " + session.unexpectedCount + " · Unique "
+                    + session.uniqueEpcCount + " / reads " + session.totalReadCount;
             addSessionHistoryRow("#" + session.id + " · " + started + "\n" + status);
         }
     }

@@ -21,6 +21,8 @@ public class JewelryItem {
     public String purity = "";
     @NonNull
     public String location = "";
+    @NonNull
+    public String photoPath = "";
     public String epc;
     @NonNull
     public String stockStatus = "IN_STOCK";
