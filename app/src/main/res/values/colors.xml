@@ -1,0 +1,8 @@
+<resources>
+    <color name="brand_primary">#693B2F</color>
+    <color name="brand_primary_dark">#45241D</color>
+    <color name="brand_secondary">#B48A4A</color>
+    <color name="screen_background">#F8F5F0</color>
+    <color name="ink">#25211F</color>
+    <color name="muted">#716A64</color>
+</resources>
