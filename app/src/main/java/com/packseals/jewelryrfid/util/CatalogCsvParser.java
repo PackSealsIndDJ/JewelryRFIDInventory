@@ -20,24 +20,26 @@ public final class CatalogCsvParser {
         Map<String, Integer> columns = new HashMap<>();
         List<String> header = rows.get(0);
         for (int i = 0; i < header.size(); i++) {
-            String name = header.get(i).trim().toLowerCase(Locale.ROOT);
+            String name = normalizeHeader(header.get(i));
             if (i == 0) {
                 name = name.replace("\uFEFF", "");
             }
             columns.put(name, i);
         }
-        requireColumn(columns, "name");
+        if (!columns.containsKey("name") && !columns.containsKey("jewelleryname")
+                && !columns.containsKey("jewelryname")) {
+            throw new IllegalArgumentException("CSV is missing the required 'Jewellery_Name' column.");
+        }
         requireColumn(columns, "sku");
         requireColumn(columns, "category");
 
         Preview preview = new Preview();
-        if (columns.containsKey("photo") || columns.containsKey("photouri")
-                || columns.containsKey("photo_path") || columns.containsKey("photostatus")) {
-            preview.warnings.add("Photo files are not included in CSV. URI/path columns are ignored; "
-                    + "attach images after import. A CSV cannot grant access to referenced files.");
-        }
+        boolean hasPhotoColumns = columns.containsKey("photofilename") || columns.containsKey("photouri")
+                || columns.containsKey("photo") || columns.containsKey("photopath")
+                || columns.containsKey("photostatus");
         Set<String> seenSkus = new HashSet<>();
         Set<String> seenEpcs = new HashSet<>();
+        Set<String> seenJewelleryIds = new HashSet<>();
         for (int rowIndex = 1; rowIndex < rows.size(); rowIndex++) {
             List<String> row = rows.get(rowIndex);
             int csvLine = rowIndex + 1;
@@ -46,17 +48,40 @@ public final class CatalogCsvParser {
                     throw new IllegalArgumentException("missing columns");
                 }
                 JewelryItem item = new JewelryItem();
-                item.name = cell(row, columns, "name").trim();
+                item.name = firstCell(row, columns, "name", "jewelleryname", "jewelryname").trim();
+                String jewelleryId = firstCell(row, columns, "jewelleryid", "jewelryid", "id").trim();
+                item.jewelleryId = jewelleryId.isEmpty()
+                        ? null : jewelleryId.toUpperCase(Locale.ROOT);
                 item.sku = cell(row, columns, "sku").trim().toUpperCase(Locale.ROOT);
                 item.category = cell(row, columns, "category").trim();
+                item.metalType = firstCell(row, columns, "metaltype", "metal").trim();
                 item.purity = cell(row, columns, "purity").trim();
                 item.location = cell(row, columns, "location").trim();
                 String epc = cell(row, columns, "epc").trim().toUpperCase(Locale.ROOT);
                 item.epc = epc.isEmpty() ? null : epc;
-                item.weightGrams = optionalNumber(cell(row, columns, "weightgrams"), "Weight");
+                String tid = cell(row, columns, "tid").trim().toUpperCase(Locale.ROOT);
+                item.tid = tid.isEmpty() ? null : tid;
+                item.description = cell(row, columns, "description").trim();
+                item.photoFileName = photoFilename(
+                        firstCell(row, columns, "photofilename").trim());
+                String photoUri = firstCell(row, columns, "photouri", "photo", "photopath").trim();
+                item.grossWeightGrams = optionalNumber(
+                        firstCell(row, columns, "grossweight", "grossweightgrams"), "Gross weight");
+                item.netWeightGrams = optionalNumber(
+                        firstCell(row, columns, "netweight", "netweightgrams", "weightgrams"), "Net weight");
+                item.stoneWeightGrams = optionalNumber(
+                        firstCell(row, columns, "stoneweight", "stoneweightgrams"), "Stone weight");
+                item.weightGrams = item.netWeightGrams;
                 item.price = optionalNumber(cell(row, columns, "price"), "Price");
                 if (item.name.isEmpty() || item.sku.isEmpty() || item.category.isEmpty()) {
                     throw new IllegalArgumentException("name, sku, and category are required");
+                }
+                if ((columns.containsKey("jewelleryid") || columns.containsKey("jewelryid")
+                        || columns.containsKey("id")) && item.jewelleryId == null) {
+                    throw new IllegalArgumentException("Jewellery_ID is required when that column is present");
+                }
+                if (item.jewelleryId != null && !seenJewelleryIds.add(item.jewelleryId)) {
+                    throw new IllegalArgumentException("Jewellery ID is duplicated in this file");
                 }
                 if (!seenSkus.add(item.sku)) {
                     throw new IllegalArgumentException("SKU is duplicated in this file");
@@ -66,9 +91,16 @@ public final class CatalogCsvParser {
                 }
                 item.createdAt = System.currentTimeMillis();
                 preview.validItems.add(item);
+                if (!photoUri.isEmpty()) {
+                    preview.photoUrisBySku.put(item.sku, photoUri);
+                }
             } catch (IllegalArgumentException exception) {
                 preview.errors.add("Line " + csvLine + ": " + safeMessage(exception));
             }
+        }
+        if (hasPhotoColumns) {
+            preview.warnings.add("A photo filename is only a match key, not an image. Accessible Photo_URI values "
+                    + "will be copied when permission allows; use Import Photo ZIP for bundled image files.");
         }
         if (preview.validItems.isEmpty() && preview.errors.isEmpty()) {
             throw new IllegalArgumentException("The CSV contains no catalog rows.");
@@ -79,6 +111,25 @@ public final class CatalogCsvParser {
     private static String cell(List<String> row, Map<String, Integer> columns, String name) {
         Integer index = columns.get(name);
         return index == null || index >= row.size() ? "" : row.get(index);
+    }
+
+    private static String firstCell(List<String> row, Map<String, Integer> columns, String... names) {
+        for (String name : names) {
+            if (columns.containsKey(name)) {
+                return cell(row, columns, name);
+            }
+        }
+        return "";
+    }
+
+    private static String normalizeHeader(String header) {
+        return header.trim().toLowerCase(Locale.ROOT).replace("\uFEFF", "")
+                .replace("_", "").replace("-", "").replace(" ", "");
+    }
+
+    private static String photoFilename(String value) {
+        String normalized = value.replace('\\', '/');
+        return normalized.substring(normalized.lastIndexOf('/') + 1);
     }
 
     private static void requireColumn(Map<String, Integer> columns, String name) {
@@ -111,5 +162,6 @@ public final class CatalogCsvParser {
         public final List<JewelryItem> validItems = new ArrayList<>();
         public final List<String> errors = new ArrayList<>();
         public final List<String> warnings = new ArrayList<>();
+        public final Map<String, String> photoUrisBySku = new HashMap<>();
     }
 }

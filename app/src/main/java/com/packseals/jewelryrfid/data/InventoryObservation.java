@@ -15,6 +15,9 @@ public class InventoryObservation {
     public String epc = "";
     @NonNull
     public String result = "";
+    public String tid;
+    public Integer rssi;
+    public Integer antennaId;
     public int readCount = 1;
     public long observedAt;
 }

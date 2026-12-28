@@ -15,4 +15,6 @@ public class InventorySession {
     public int unexpectedCount;
     public int uniqueEpcCount;
     public int totalReadCount;
+    public String categoryFilter;
+    public String locationFilter;
 }

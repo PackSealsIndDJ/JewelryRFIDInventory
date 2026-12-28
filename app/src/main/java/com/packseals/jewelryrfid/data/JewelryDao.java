@@ -34,6 +34,9 @@ public interface JewelryDao {
     @Query("SELECT * FROM jewelry_items WHERE sku = :sku LIMIT 1")
     JewelryItem findBySku(String sku);
 
+    @Query("SELECT * FROM jewelry_items WHERE jewelleryId = :jewelleryId LIMIT 1")
+    JewelryItem findByJewelleryId(String jewelleryId);
+
     @Query("SELECT COUNT(*) FROM jewelry_items")
     LiveData<Integer> observeItemCount();
 
@@ -42,6 +45,9 @@ public interface JewelryDao {
 
     @Query("SELECT * FROM inventory_observations WHERE sessionId = :sessionId AND epc = :epc LIMIT 1")
     InventoryObservation findObservation(long sessionId, String epc);
+
+    @Query("DELETE FROM inventory_observations WHERE sessionId = :sessionId")
+    void clearObservations(long sessionId);
 
     @Insert
     long insertSession(InventorySession session);
