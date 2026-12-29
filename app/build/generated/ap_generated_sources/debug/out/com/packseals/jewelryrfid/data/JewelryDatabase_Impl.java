@@ -34,21 +34,22 @@ public final class JewelryDatabase_Impl extends JewelryDatabase {
   @Override
   @NonNull
   protected SupportSQLiteOpenHelper createOpenHelper(@NonNull final DatabaseConfiguration config) {
-    final SupportSQLiteOpenHelper.Callback _openCallback = new RoomOpenHelper(config, new RoomOpenHelper.Delegate(1) {
+    final SupportSQLiteOpenHelper.Callback _openCallback = new RoomOpenHelper(config, new RoomOpenHelper.Delegate(8) {
       @Override
       public void createAllTables(@NonNull final SupportSQLiteDatabase db) {
-        db.execSQL("CREATE TABLE IF NOT EXISTS `jewelry_items` (`id` INTEGER PRIMARY KEY AUTOINCREMENT NOT NULL, `name` TEXT NOT NULL, `sku` TEXT NOT NULL, `category` TEXT NOT NULL, `purity` TEXT NOT NULL, `location` TEXT NOT NULL, `epc` TEXT, `stockStatus` TEXT NOT NULL, `weightGrams` REAL NOT NULL, `price` REAL NOT NULL, `createdAt` INTEGER NOT NULL)");
+        db.execSQL("CREATE TABLE IF NOT EXISTS `jewelry_items` (`id` INTEGER PRIMARY KEY AUTOINCREMENT NOT NULL, `name` TEXT NOT NULL, `jewelleryId` TEXT, `sku` TEXT NOT NULL, `category` TEXT NOT NULL, `metalType` TEXT, `purity` TEXT NOT NULL, `location` TEXT NOT NULL, `photoPath` TEXT NOT NULL, `photoFileName` TEXT, `epc` TEXT, `tid` TEXT, `description` TEXT, `stockStatus` TEXT NOT NULL, `weightGrams` REAL NOT NULL, `grossWeightGrams` REAL NOT NULL, `netWeightGrams` REAL NOT NULL, `stoneWeightGrams` REAL NOT NULL, `price` REAL NOT NULL, `createdAt` INTEGER NOT NULL)");
         db.execSQL("CREATE UNIQUE INDEX IF NOT EXISTS `index_jewelry_items_epc` ON `jewelry_items` (`epc`)");
         db.execSQL("CREATE UNIQUE INDEX IF NOT EXISTS `index_jewelry_items_sku` ON `jewelry_items` (`sku`)");
-        db.execSQL("CREATE TABLE IF NOT EXISTS `inventory_sessions` (`id` INTEGER PRIMARY KEY AUTOINCREMENT NOT NULL, `startedAt` INTEGER NOT NULL, `endedAt` INTEGER NOT NULL, `status` TEXT, `foundCount` INTEGER NOT NULL, `missingCount` INTEGER NOT NULL, `unexpectedCount` INTEGER NOT NULL)");
-        db.execSQL("CREATE TABLE IF NOT EXISTS `inventory_observations` (`id` INTEGER PRIMARY KEY AUTOINCREMENT NOT NULL, `sessionId` INTEGER NOT NULL, `epc` TEXT NOT NULL, `result` TEXT NOT NULL, `observedAt` INTEGER NOT NULL)");
+        db.execSQL("CREATE UNIQUE INDEX IF NOT EXISTS `index_jewelry_items_jewelleryId` ON `jewelry_items` (`jewelleryId`)");
+        db.execSQL("CREATE TABLE IF NOT EXISTS `inventory_sessions` (`id` INTEGER PRIMARY KEY AUTOINCREMENT NOT NULL, `startedAt` INTEGER NOT NULL, `endedAt` INTEGER NOT NULL, `status` TEXT, `foundCount` INTEGER NOT NULL, `missingCount` INTEGER NOT NULL, `unexpectedCount` INTEGER NOT NULL, `uniqueEpcCount` INTEGER NOT NULL, `totalReadCount` INTEGER NOT NULL, `categoryFilter` TEXT, `locationFilter` TEXT)");
+        db.execSQL("CREATE TABLE IF NOT EXISTS `inventory_observations` (`id` INTEGER PRIMARY KEY AUTOINCREMENT NOT NULL, `sessionId` INTEGER NOT NULL, `epc` TEXT NOT NULL, `result` TEXT NOT NULL, `tid` TEXT, `rssi` INTEGER, `antennaId` INTEGER, `readCount` INTEGER NOT NULL, `observedAt` INTEGER NOT NULL)");
         db.execSQL("CREATE INDEX IF NOT EXISTS `index_inventory_observations_sessionId` ON `inventory_observations` (`sessionId`)");
         db.execSQL("CREATE UNIQUE INDEX IF NOT EXISTS `index_inventory_observations_sessionId_epc` ON `inventory_observations` (`sessionId`, `epc`)");
         db.execSQL("CREATE TABLE IF NOT EXISTS `app_users` (`username` TEXT NOT NULL, `passwordSalt` TEXT NOT NULL, `passwordHash` TEXT NOT NULL, `role` TEXT NOT NULL, PRIMARY KEY(`username`))");
         db.execSQL("CREATE TABLE IF NOT EXISTS `stock_movements` (`id` INTEGER PRIMARY KEY AUTOINCREMENT NOT NULL, `itemId` INTEGER NOT NULL, `sku` TEXT NOT NULL, `action` TEXT NOT NULL, `note` TEXT NOT NULL, `movedAt` INTEGER NOT NULL)");
         db.execSQL("CREATE TABLE IF NOT EXISTS `sales` (`id` INTEGER PRIMARY KEY AUTOINCREMENT NOT NULL, `itemId` INTEGER NOT NULL, `sku` TEXT NOT NULL, `customer` TEXT NOT NULL, `amount` REAL NOT NULL, `soldAt` INTEGER NOT NULL)");
         db.execSQL("CREATE TABLE IF NOT EXISTS room_master_table (id INTEGER PRIMARY KEY,identity_hash TEXT)");
-        db.execSQL("INSERT OR REPLACE INTO room_master_table (id,identity_hash) VALUES(42, 'e873d5cab099f2d0b95fecce4d819802')");
+        db.execSQL("INSERT OR REPLACE INTO room_master_table (id,identity_hash) VALUES(42, 'e0ae2dc697a6b98f2bcbc7c6196450f5')");
       }
 
       @Override
@@ -102,22 +103,32 @@ public final class JewelryDatabase_Impl extends JewelryDatabase {
       @NonNull
       public RoomOpenHelper.ValidationResult onValidateSchema(
           @NonNull final SupportSQLiteDatabase db) {
-        final HashMap<String, TableInfo.Column> _columnsJewelryItems = new HashMap<String, TableInfo.Column>(11);
+        final HashMap<String, TableInfo.Column> _columnsJewelryItems = new HashMap<String, TableInfo.Column>(20);
         _columnsJewelryItems.put("id", new TableInfo.Column("id", "INTEGER", true, 1, null, TableInfo.CREATED_FROM_ENTITY));
         _columnsJewelryItems.put("name", new TableInfo.Column("name", "TEXT", true, 0, null, TableInfo.CREATED_FROM_ENTITY));
+        _columnsJewelryItems.put("jewelleryId", new TableInfo.Column("jewelleryId", "TEXT", false, 0, null, TableInfo.CREATED_FROM_ENTITY));
         _columnsJewelryItems.put("sku", new TableInfo.Column("sku", "TEXT", true, 0, null, TableInfo.CREATED_FROM_ENTITY));
         _columnsJewelryItems.put("category", new TableInfo.Column("category", "TEXT", true, 0, null, TableInfo.CREATED_FROM_ENTITY));
+        _columnsJewelryItems.put("metalType", new TableInfo.Column("metalType", "TEXT", false, 0, null, TableInfo.CREATED_FROM_ENTITY));
         _columnsJewelryItems.put("purity", new TableInfo.Column("purity", "TEXT", true, 0, null, TableInfo.CREATED_FROM_ENTITY));
         _columnsJewelryItems.put("location", new TableInfo.Column("location", "TEXT", true, 0, null, TableInfo.CREATED_FROM_ENTITY));
+        _columnsJewelryItems.put("photoPath", new TableInfo.Column("photoPath", "TEXT", true, 0, null, TableInfo.CREATED_FROM_ENTITY));
+        _columnsJewelryItems.put("photoFileName", new TableInfo.Column("photoFileName", "TEXT", false, 0, null, TableInfo.CREATED_FROM_ENTITY));
         _columnsJewelryItems.put("epc", new TableInfo.Column("epc", "TEXT", false, 0, null, TableInfo.CREATED_FROM_ENTITY));
+        _columnsJewelryItems.put("tid", new TableInfo.Column("tid", "TEXT", false, 0, null, TableInfo.CREATED_FROM_ENTITY));
+        _columnsJewelryItems.put("description", new TableInfo.Column("description", "TEXT", false, 0, null, TableInfo.CREATED_FROM_ENTITY));
         _columnsJewelryItems.put("stockStatus", new TableInfo.Column("stockStatus", "TEXT", true, 0, null, TableInfo.CREATED_FROM_ENTITY));
         _columnsJewelryItems.put("weightGrams", new TableInfo.Column("weightGrams", "REAL", true, 0, null, TableInfo.CREATED_FROM_ENTITY));
+        _columnsJewelryItems.put("grossWeightGrams", new TableInfo.Column("grossWeightGrams", "REAL", true, 0, null, TableInfo.CREATED_FROM_ENTITY));
+        _columnsJewelryItems.put("netWeightGrams", new TableInfo.Column("netWeightGrams", "REAL", true, 0, null, TableInfo.CREATED_FROM_ENTITY));
+        _columnsJewelryItems.put("stoneWeightGrams", new TableInfo.Column("stoneWeightGrams", "REAL", true, 0, null, TableInfo.CREATED_FROM_ENTITY));
         _columnsJewelryItems.put("price", new TableInfo.Column("price", "REAL", true, 0, null, TableInfo.CREATED_FROM_ENTITY));
         _columnsJewelryItems.put("createdAt", new TableInfo.Column("createdAt", "INTEGER", true, 0, null, TableInfo.CREATED_FROM_ENTITY));
         final HashSet<TableInfo.ForeignKey> _foreignKeysJewelryItems = new HashSet<TableInfo.ForeignKey>(0);
-        final HashSet<TableInfo.Index> _indicesJewelryItems = new HashSet<TableInfo.Index>(2);
+        final HashSet<TableInfo.Index> _indicesJewelryItems = new HashSet<TableInfo.Index>(3);
         _indicesJewelryItems.add(new TableInfo.Index("index_jewelry_items_epc", true, Arrays.asList("epc"), Arrays.asList("ASC")));
         _indicesJewelryItems.add(new TableInfo.Index("index_jewelry_items_sku", true, Arrays.asList("sku"), Arrays.asList("ASC")));
+        _indicesJewelryItems.add(new TableInfo.Index("index_jewelry_items_jewelleryId", true, Arrays.asList("jewelleryId"), Arrays.asList("ASC")));
         final TableInfo _infoJewelryItems = new TableInfo("jewelry_items", _columnsJewelryItems, _foreignKeysJewelryItems, _indicesJewelryItems);
         final TableInfo _existingJewelryItems = TableInfo.read(db, "jewelry_items");
         if (!_infoJewelryItems.equals(_existingJewelryItems)) {
@@ -125,7 +136,7 @@ public final class JewelryDatabase_Impl extends JewelryDatabase {
                   + " Expected:\n" + _infoJewelryItems + "\n"
                   + " Found:\n" + _existingJewelryItems);
         }
-        final HashMap<String, TableInfo.Column> _columnsInventorySessions = new HashMap<String, TableInfo.Column>(7);
+        final HashMap<String, TableInfo.Column> _columnsInventorySessions = new HashMap<String, TableInfo.Column>(11);
         _columnsInventorySessions.put("id", new TableInfo.Column("id", "INTEGER", true, 1, null, TableInfo.CREATED_FROM_ENTITY));
         _columnsInventorySessions.put("startedAt", new TableInfo.Column("startedAt", "INTEGER", true, 0, null, TableInfo.CREATED_FROM_ENTITY));
         _columnsInventorySessions.put("endedAt", new TableInfo.Column("endedAt", "INTEGER", true, 0, null, TableInfo.CREATED_FROM_ENTITY));
@@ -133,6 +144,10 @@ public final class JewelryDatabase_Impl extends JewelryDatabase {
         _columnsInventorySessions.put("foundCount", new TableInfo.Column("foundCount", "INTEGER", true, 0, null, TableInfo.CREATED_FROM_ENTITY));
         _columnsInventorySessions.put("missingCount", new TableInfo.Column("missingCount", "INTEGER", true, 0, null, TableInfo.CREATED_FROM_ENTITY));
         _columnsInventorySessions.put("unexpectedCount", new TableInfo.Column("unexpectedCount", "INTEGER", true, 0, null, TableInfo.CREATED_FROM_ENTITY));
+        _columnsInventorySessions.put("uniqueEpcCount", new TableInfo.Column("uniqueEpcCount", "INTEGER", true, 0, null, TableInfo.CREATED_FROM_ENTITY));
+        _columnsInventorySessions.put("totalReadCount", new TableInfo.Column("totalReadCount", "INTEGER", true, 0, null, TableInfo.CREATED_FROM_ENTITY));
+        _columnsInventorySessions.put("categoryFilter", new TableInfo.Column("categoryFilter", "TEXT", false, 0, null, TableInfo.CREATED_FROM_ENTITY));
+        _columnsInventorySessions.put("locationFilter", new TableInfo.Column("locationFilter", "TEXT", false, 0, null, TableInfo.CREATED_FROM_ENTITY));
         final HashSet<TableInfo.ForeignKey> _foreignKeysInventorySessions = new HashSet<TableInfo.ForeignKey>(0);
         final HashSet<TableInfo.Index> _indicesInventorySessions = new HashSet<TableInfo.Index>(0);
         final TableInfo _infoInventorySessions = new TableInfo("inventory_sessions", _columnsInventorySessions, _foreignKeysInventorySessions, _indicesInventorySessions);
@@ -142,11 +157,15 @@ public final class JewelryDatabase_Impl extends JewelryDatabase {
                   + " Expected:\n" + _infoInventorySessions + "\n"
                   + " Found:\n" + _existingInventorySessions);
         }
-        final HashMap<String, TableInfo.Column> _columnsInventoryObservations = new HashMap<String, TableInfo.Column>(5);
+        final HashMap<String, TableInfo.Column> _columnsInventoryObservations = new HashMap<String, TableInfo.Column>(9);
         _columnsInventoryObservations.put("id", new TableInfo.Column("id", "INTEGER", true, 1, null, TableInfo.CREATED_FROM_ENTITY));
         _columnsInventoryObservations.put("sessionId", new TableInfo.Column("sessionId", "INTEGER", true, 0, null, TableInfo.CREATED_FROM_ENTITY));
         _columnsInventoryObservations.put("epc", new TableInfo.Column("epc", "TEXT", true, 0, null, TableInfo.CREATED_FROM_ENTITY));
         _columnsInventoryObservations.put("result", new TableInfo.Column("result", "TEXT", true, 0, null, TableInfo.CREATED_FROM_ENTITY));
+        _columnsInventoryObservations.put("tid", new TableInfo.Column("tid", "TEXT", false, 0, null, TableInfo.CREATED_FROM_ENTITY));
+        _columnsInventoryObservations.put("rssi", new TableInfo.Column("rssi", "INTEGER", false, 0, null, TableInfo.CREATED_FROM_ENTITY));
+        _columnsInventoryObservations.put("antennaId", new TableInfo.Column("antennaId", "INTEGER", false, 0, null, TableInfo.CREATED_FROM_ENTITY));
+        _columnsInventoryObservations.put("readCount", new TableInfo.Column("readCount", "INTEGER", true, 0, null, TableInfo.CREATED_FROM_ENTITY));
         _columnsInventoryObservations.put("observedAt", new TableInfo.Column("observedAt", "INTEGER", true, 0, null, TableInfo.CREATED_FROM_ENTITY));
         final HashSet<TableInfo.ForeignKey> _foreignKeysInventoryObservations = new HashSet<TableInfo.ForeignKey>(0);
         final HashSet<TableInfo.Index> _indicesInventoryObservations = new HashSet<TableInfo.Index>(2);
@@ -207,7 +226,7 @@ public final class JewelryDatabase_Impl extends JewelryDatabase {
         }
         return new RoomOpenHelper.ValidationResult(true, null);
       }
-    }, "e873d5cab099f2d0b95fecce4d819802", "bf199972e7f4f3bdd98b2d52175cdae2");
+    }, "e0ae2dc697a6b98f2bcbc7c6196450f5", "b639642172ffa1528006dbc1dc00c8f6");
     final SupportSQLiteOpenHelper.Configuration _sqliteConfig = SupportSQLiteOpenHelper.Configuration.builder(config.context).name(config.name).callback(_openCallback).build();
     final SupportSQLiteOpenHelper _helper = config.sqliteOpenHelperFactory.create(_sqliteConfig);
     return _helper;
