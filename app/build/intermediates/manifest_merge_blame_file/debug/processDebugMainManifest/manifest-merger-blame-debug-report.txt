@@ -20,165 +20,169 @@
 15-->[androidx.core:core:1.9.0] C:\Users\packsealsTech\.gradle\caches\8.13\transforms\00eeb73d329f60914ee7cf1a9183d8d3\transformed\core-1.9.0\AndroidManifest.xml:26:22-94
 16
 17    <application
-17-->C:\Users\packsealsTech\.copilot\copilot-worktrees\Packsealsind_Jewelry_RFID\packsealsinddj-effective-disco\app\src\main\AndroidManifest.xml:2:5-42:19
+17-->C:\Project-NationG2\Packsealsind_Jewelry_RFID\app\src\main\AndroidManifest.xml:2:5-44:19
 18        android:allowBackup="false"
-18-->C:\Users\packsealsTech\.copilot\copilot-worktrees\Packsealsind_Jewelry_RFID\packsealsinddj-effective-disco\app\src\main\AndroidManifest.xml:3:9-36
+18-->C:\Project-NationG2\Packsealsind_Jewelry_RFID\app\src\main\AndroidManifest.xml:3:9-36
 19        android:appComponentFactory="androidx.core.app.CoreComponentFactory"
 19-->[androidx.core:core:1.9.0] C:\Users\packsealsTech\.gradle\caches\8.13\transforms\00eeb73d329f60914ee7cf1a9183d8d3\transformed\core-1.9.0\AndroidManifest.xml:28:18-86
 20        android:debuggable="true"
 21        android:extractNativeLibs="false"
-22        android:label="@string/app_name"
-22-->C:\Users\packsealsTech\.copilot\copilot-worktrees\Packsealsind_Jewelry_RFID\packsealsinddj-effective-disco\app\src\main\AndroidManifest.xml:4:9-41
-23        android:supportsRtl="true"
-23-->C:\Users\packsealsTech\.copilot\copilot-worktrees\Packsealsind_Jewelry_RFID\packsealsinddj-effective-disco\app\src\main\AndroidManifest.xml:5:9-35
-24        android:testOnly="true"
-25        android:theme="@style/Theme.JewelryRfid" >
-25-->C:\Users\packsealsTech\.copilot\copilot-worktrees\Packsealsind_Jewelry_RFID\packsealsinddj-effective-disco\app\src\main\AndroidManifest.xml:6:9-49
-26        <provider
-27            android:name="androidx.core.content.FileProvider"
-27-->C:\Users\packsealsTech\.copilot\copilot-worktrees\Packsealsind_Jewelry_RFID\packsealsinddj-effective-disco\app\src\main\AndroidManifest.xml:8:13-62
-28            android:authorities="com.packseals.jewelryrfid.fileprovider"
-28-->C:\Users\packsealsTech\.copilot\copilot-worktrees\Packsealsind_Jewelry_RFID\packsealsinddj-effective-disco\app\src\main\AndroidManifest.xml:9:13-64
-29            android:exported="false"
-29-->C:\Users\packsealsTech\.copilot\copilot-worktrees\Packsealsind_Jewelry_RFID\packsealsinddj-effective-disco\app\src\main\AndroidManifest.xml:10:13-37
-30            android:grantUriPermissions="true" >
-30-->C:\Users\packsealsTech\.copilot\copilot-worktrees\Packsealsind_Jewelry_RFID\packsealsinddj-effective-disco\app\src\main\AndroidManifest.xml:11:13-47
-31            <meta-data
-31-->C:\Users\packsealsTech\.copilot\copilot-worktrees\Packsealsind_Jewelry_RFID\packsealsinddj-effective-disco\app\src\main\AndroidManifest.xml:12:13-14:54
-32                android:name="android.support.FILE_PROVIDER_PATHS"
-32-->C:\Users\packsealsTech\.copilot\copilot-worktrees\Packsealsind_Jewelry_RFID\packsealsinddj-effective-disco\app\src\main\AndroidManifest.xml:13:17-67
-33                android:resource="@xml/file_paths" />
-33-->C:\Users\packsealsTech\.copilot\copilot-worktrees\Packsealsind_Jewelry_RFID\packsealsinddj-effective-disco\app\src\main\AndroidManifest.xml:14:17-51
-34        </provider>
-35
-36        <activity
-36-->C:\Users\packsealsTech\.copilot\copilot-worktrees\Packsealsind_Jewelry_RFID\packsealsinddj-effective-disco\app\src\main\AndroidManifest.xml:16:9-18:40
-37            android:name="com.packseals.jewelryrfid.ui.ReportsActivity"
-37-->C:\Users\packsealsTech\.copilot\copilot-worktrees\Packsealsind_Jewelry_RFID\packsealsinddj-effective-disco\app\src\main\AndroidManifest.xml:17:13-47
-38            android:exported="false" />
-38-->C:\Users\packsealsTech\.copilot\copilot-worktrees\Packsealsind_Jewelry_RFID\packsealsinddj-effective-disco\app\src\main\AndroidManifest.xml:18:13-37
-39        <activity
-39-->C:\Users\packsealsTech\.copilot\copilot-worktrees\Packsealsind_Jewelry_RFID\packsealsinddj-effective-disco\app\src\main\AndroidManifest.xml:19:9-21:40
-40            android:name="com.packseals.jewelryrfid.ui.OperationsActivity"
-40-->C:\Users\packsealsTech\.copilot\copilot-worktrees\Packsealsind_Jewelry_RFID\packsealsinddj-effective-disco\app\src\main\AndroidManifest.xml:20:13-50
-41            android:exported="false" />
-41-->C:\Users\packsealsTech\.copilot\copilot-worktrees\Packsealsind_Jewelry_RFID\packsealsinddj-effective-disco\app\src\main\AndroidManifest.xml:21:13-37
-42        <activity
-42-->C:\Users\packsealsTech\.copilot\copilot-worktrees\Packsealsind_Jewelry_RFID\packsealsinddj-effective-disco\app\src\main\AndroidManifest.xml:22:9-24:40
-43            android:name="com.packseals.jewelryrfid.ui.SettingsActivity"
-43-->C:\Users\packsealsTech\.copilot\copilot-worktrees\Packsealsind_Jewelry_RFID\packsealsinddj-effective-disco\app\src\main\AndroidManifest.xml:23:13-48
-44            android:exported="false" />
-44-->C:\Users\packsealsTech\.copilot\copilot-worktrees\Packsealsind_Jewelry_RFID\packsealsinddj-effective-disco\app\src\main\AndroidManifest.xml:24:13-37
-45        <activity
-45-->C:\Users\packsealsTech\.copilot\copilot-worktrees\Packsealsind_Jewelry_RFID\packsealsinddj-effective-disco\app\src\main\AndroidManifest.xml:25:9-27:40
-46            android:name="com.packseals.jewelryrfid.ui.InventoryActivity"
-46-->C:\Users\packsealsTech\.copilot\copilot-worktrees\Packsealsind_Jewelry_RFID\packsealsinddj-effective-disco\app\src\main\AndroidManifest.xml:26:13-49
-47            android:exported="false" />
-47-->C:\Users\packsealsTech\.copilot\copilot-worktrees\Packsealsind_Jewelry_RFID\packsealsinddj-effective-disco\app\src\main\AndroidManifest.xml:27:13-37
-48        <activity
-48-->C:\Users\packsealsTech\.copilot\copilot-worktrees\Packsealsind_Jewelry_RFID\packsealsinddj-effective-disco\app\src\main\AndroidManifest.xml:28:9-30:40
-49            android:name="com.packseals.jewelryrfid.ui.JewelryActivity"
-49-->C:\Users\packsealsTech\.copilot\copilot-worktrees\Packsealsind_Jewelry_RFID\packsealsinddj-effective-disco\app\src\main\AndroidManifest.xml:29:13-47
-50            android:exported="false" />
-50-->C:\Users\packsealsTech\.copilot\copilot-worktrees\Packsealsind_Jewelry_RFID\packsealsinddj-effective-disco\app\src\main\AndroidManifest.xml:30:13-37
-51        <activity
-51-->C:\Users\packsealsTech\.copilot\copilot-worktrees\Packsealsind_Jewelry_RFID\packsealsinddj-effective-disco\app\src\main\AndroidManifest.xml:31:9-33:40
-52            android:name="com.packseals.jewelryrfid.ui.MainActivity"
-52-->C:\Users\packsealsTech\.copilot\copilot-worktrees\Packsealsind_Jewelry_RFID\packsealsinddj-effective-disco\app\src\main\AndroidManifest.xml:32:13-44
-53            android:exported="false" />
-53-->C:\Users\packsealsTech\.copilot\copilot-worktrees\Packsealsind_Jewelry_RFID\packsealsinddj-effective-disco\app\src\main\AndroidManifest.xml:33:13-37
-54        <activity
-54-->C:\Users\packsealsTech\.copilot\copilot-worktrees\Packsealsind_Jewelry_RFID\packsealsinddj-effective-disco\app\src\main\AndroidManifest.xml:34:9-41:20
-55            android:name="com.packseals.jewelryrfid.ui.LoginActivity"
-55-->C:\Users\packsealsTech\.copilot\copilot-worktrees\Packsealsind_Jewelry_RFID\packsealsinddj-effective-disco\app\src\main\AndroidManifest.xml:35:13-45
-56            android:exported="true" >
-56-->C:\Users\packsealsTech\.copilot\copilot-worktrees\Packsealsind_Jewelry_RFID\packsealsinddj-effective-disco\app\src\main\AndroidManifest.xml:36:13-36
-57            <intent-filter>
-57-->C:\Users\packsealsTech\.copilot\copilot-worktrees\Packsealsind_Jewelry_RFID\packsealsinddj-effective-disco\app\src\main\AndroidManifest.xml:37:13-40:29
-58                <action android:name="android.intent.action.MAIN" />
-58-->C:\Users\packsealsTech\.copilot\copilot-worktrees\Packsealsind_Jewelry_RFID\packsealsinddj-effective-disco\app\src\main\AndroidManifest.xml:38:17-69
-58-->C:\Users\packsealsTech\.copilot\copilot-worktrees\Packsealsind_Jewelry_RFID\packsealsinddj-effective-disco\app\src\main\AndroidManifest.xml:38:25-66
-59
-60                <category android:name="android.intent.category.LAUNCHER" />
-60-->C:\Users\packsealsTech\.copilot\copilot-worktrees\Packsealsind_Jewelry_RFID\packsealsinddj-effective-disco\app\src\main\AndroidManifest.xml:39:17-77
-60-->C:\Users\packsealsTech\.copilot\copilot-worktrees\Packsealsind_Jewelry_RFID\packsealsinddj-effective-disco\app\src\main\AndroidManifest.xml:39:27-74
-61            </intent-filter>
-62        </activity>
-63
-64        <provider
-64-->[androidx.emoji2:emoji2:1.2.0] C:\Users\packsealsTech\.gradle\caches\8.13\transforms\4d2453fdc4c3c668e840984901fbd925\transformed\emoji2-1.2.0\AndroidManifest.xml:24:9-32:20
-65            android:name="androidx.startup.InitializationProvider"
-65-->[androidx.emoji2:emoji2:1.2.0] C:\Users\packsealsTech\.gradle\caches\8.13\transforms\4d2453fdc4c3c668e840984901fbd925\transformed\emoji2-1.2.0\AndroidManifest.xml:25:13-67
-66            android:authorities="com.packseals.jewelryrfid.androidx-startup"
-66-->[androidx.emoji2:emoji2:1.2.0] C:\Users\packsealsTech\.gradle\caches\8.13\transforms\4d2453fdc4c3c668e840984901fbd925\transformed\emoji2-1.2.0\AndroidManifest.xml:26:13-68
-67            android:exported="false" >
-67-->[androidx.emoji2:emoji2:1.2.0] C:\Users\packsealsTech\.gradle\caches\8.13\transforms\4d2453fdc4c3c668e840984901fbd925\transformed\emoji2-1.2.0\AndroidManifest.xml:27:13-37
-68            <meta-data
-68-->[androidx.emoji2:emoji2:1.2.0] C:\Users\packsealsTech\.gradle\caches\8.13\transforms\4d2453fdc4c3c668e840984901fbd925\transformed\emoji2-1.2.0\AndroidManifest.xml:29:13-31:52
-69                android:name="androidx.emoji2.text.EmojiCompatInitializer"
-69-->[androidx.emoji2:emoji2:1.2.0] C:\Users\packsealsTech\.gradle\caches\8.13\transforms\4d2453fdc4c3c668e840984901fbd925\transformed\emoji2-1.2.0\AndroidManifest.xml:30:17-75
-70                android:value="androidx.startup" />
-70-->[androidx.emoji2:emoji2:1.2.0] C:\Users\packsealsTech\.gradle\caches\8.13\transforms\4d2453fdc4c3c668e840984901fbd925\transformed\emoji2-1.2.0\AndroidManifest.xml:31:17-49
-71            <meta-data
-71-->[androidx.lifecycle:lifecycle-process:2.7.0] C:\Users\packsealsTech\.gradle\caches\8.13\transforms\21741741436e0d7e812f4454b0c3c886\transformed\lifecycle-process-2.7.0\AndroidManifest.xml:29:13-31:52
-72                android:name="androidx.lifecycle.ProcessLifecycleInitializer"
-72-->[androidx.lifecycle:lifecycle-process:2.7.0] C:\Users\packsealsTech\.gradle\caches\8.13\transforms\21741741436e0d7e812f4454b0c3c886\transformed\lifecycle-process-2.7.0\AndroidManifest.xml:30:17-78
-73                android:value="androidx.startup" />
-73-->[androidx.lifecycle:lifecycle-process:2.7.0] C:\Users\packsealsTech\.gradle\caches\8.13\transforms\21741741436e0d7e812f4454b0c3c886\transformed\lifecycle-process-2.7.0\AndroidManifest.xml:31:17-49
-74            <meta-data
-74-->[androidx.profileinstaller:profileinstaller:1.3.0] C:\Users\packsealsTech\.gradle\caches\8.13\transforms\dac026611e494124e2f9ae76190a7245\transformed\profileinstaller-1.3.0\AndroidManifest.xml:29:13-31:52
-75                android:name="androidx.profileinstaller.ProfileInstallerInitializer"
-75-->[androidx.profileinstaller:profileinstaller:1.3.0] C:\Users\packsealsTech\.gradle\caches\8.13\transforms\dac026611e494124e2f9ae76190a7245\transformed\profileinstaller-1.3.0\AndroidManifest.xml:30:17-85
-76                android:value="androidx.startup" />
-76-->[androidx.profileinstaller:profileinstaller:1.3.0] C:\Users\packsealsTech\.gradle\caches\8.13\transforms\dac026611e494124e2f9ae76190a7245\transformed\profileinstaller-1.3.0\AndroidManifest.xml:31:17-49
-77        </provider>
-78
-79        <service
-79-->[androidx.room:room-runtime:2.6.1] C:\Users\packsealsTech\.gradle\caches\8.13\transforms\fb16c9c2735d47120834c0f771e9c004\transformed\room-runtime-2.6.1\AndroidManifest.xml:24:9-28:63
-80            android:name="androidx.room.MultiInstanceInvalidationService"
-80-->[androidx.room:room-runtime:2.6.1] C:\Users\packsealsTech\.gradle\caches\8.13\transforms\fb16c9c2735d47120834c0f771e9c004\transformed\room-runtime-2.6.1\AndroidManifest.xml:25:13-74
-81            android:directBootAware="true"
-81-->[androidx.room:room-runtime:2.6.1] C:\Users\packsealsTech\.gradle\caches\8.13\transforms\fb16c9c2735d47120834c0f771e9c004\transformed\room-runtime-2.6.1\AndroidManifest.xml:26:13-43
-82            android:exported="false" />
-82-->[androidx.room:room-runtime:2.6.1] C:\Users\packsealsTech\.gradle\caches\8.13\transforms\fb16c9c2735d47120834c0f771e9c004\transformed\room-runtime-2.6.1\AndroidManifest.xml:27:13-37
-83
-84        <receiver
-84-->[androidx.profileinstaller:profileinstaller:1.3.0] C:\Users\packsealsTech\.gradle\caches\8.13\transforms\dac026611e494124e2f9ae76190a7245\transformed\profileinstaller-1.3.0\AndroidManifest.xml:34:9-52:20
-85            android:name="androidx.profileinstaller.ProfileInstallReceiver"
-85-->[androidx.profileinstaller:profileinstaller:1.3.0] C:\Users\packsealsTech\.gradle\caches\8.13\transforms\dac026611e494124e2f9ae76190a7245\transformed\profileinstaller-1.3.0\AndroidManifest.xml:35:13-76
-86            android:directBootAware="false"
-86-->[androidx.profileinstaller:profileinstaller:1.3.0] C:\Users\packsealsTech\.gradle\caches\8.13\transforms\dac026611e494124e2f9ae76190a7245\transformed\profileinstaller-1.3.0\AndroidManifest.xml:36:13-44
-87            android:enabled="true"
-87-->[androidx.profileinstaller:profileinstaller:1.3.0] C:\Users\packsealsTech\.gradle\caches\8.13\transforms\dac026611e494124e2f9ae76190a7245\transformed\profileinstaller-1.3.0\AndroidManifest.xml:37:13-35
-88            android:exported="true"
-88-->[androidx.profileinstaller:profileinstaller:1.3.0] C:\Users\packsealsTech\.gradle\caches\8.13\transforms\dac026611e494124e2f9ae76190a7245\transformed\profileinstaller-1.3.0\AndroidManifest.xml:38:13-36
-89            android:permission="android.permission.DUMP" >
-89-->[androidx.profileinstaller:profileinstaller:1.3.0] C:\Users\packsealsTech\.gradle\caches\8.13\transforms\dac026611e494124e2f9ae76190a7245\transformed\profileinstaller-1.3.0\AndroidManifest.xml:39:13-57
-90            <intent-filter>
-90-->[androidx.profileinstaller:profileinstaller:1.3.0] C:\Users\packsealsTech\.gradle\caches\8.13\transforms\dac026611e494124e2f9ae76190a7245\transformed\profileinstaller-1.3.0\AndroidManifest.xml:40:13-42:29
-91                <action android:name="androidx.profileinstaller.action.INSTALL_PROFILE" />
-91-->[androidx.profileinstaller:profileinstaller:1.3.0] C:\Users\packsealsTech\.gradle\caches\8.13\transforms\dac026611e494124e2f9ae76190a7245\transformed\profileinstaller-1.3.0\AndroidManifest.xml:41:17-91
-91-->[androidx.profileinstaller:profileinstaller:1.3.0] C:\Users\packsealsTech\.gradle\caches\8.13\transforms\dac026611e494124e2f9ae76190a7245\transformed\profileinstaller-1.3.0\AndroidManifest.xml:41:25-88
-92            </intent-filter>
-93            <intent-filter>
-93-->[androidx.profileinstaller:profileinstaller:1.3.0] C:\Users\packsealsTech\.gradle\caches\8.13\transforms\dac026611e494124e2f9ae76190a7245\transformed\profileinstaller-1.3.0\AndroidManifest.xml:43:13-45:29
-94                <action android:name="androidx.profileinstaller.action.SKIP_FILE" />
-94-->[androidx.profileinstaller:profileinstaller:1.3.0] C:\Users\packsealsTech\.gradle\caches\8.13\transforms\dac026611e494124e2f9ae76190a7245\transformed\profileinstaller-1.3.0\AndroidManifest.xml:44:17-85
-94-->[androidx.profileinstaller:profileinstaller:1.3.0] C:\Users\packsealsTech\.gradle\caches\8.13\transforms\dac026611e494124e2f9ae76190a7245\transformed\profileinstaller-1.3.0\AndroidManifest.xml:44:25-82
-95            </intent-filter>
-96            <intent-filter>
-96-->[androidx.profileinstaller:profileinstaller:1.3.0] C:\Users\packsealsTech\.gradle\caches\8.13\transforms\dac026611e494124e2f9ae76190a7245\transformed\profileinstaller-1.3.0\AndroidManifest.xml:46:13-48:29
-97                <action android:name="androidx.profileinstaller.action.SAVE_PROFILE" />
-97-->[androidx.profileinstaller:profileinstaller:1.3.0] C:\Users\packsealsTech\.gradle\caches\8.13\transforms\dac026611e494124e2f9ae76190a7245\transformed\profileinstaller-1.3.0\AndroidManifest.xml:47:17-88
-97-->[androidx.profileinstaller:profileinstaller:1.3.0] C:\Users\packsealsTech\.gradle\caches\8.13\transforms\dac026611e494124e2f9ae76190a7245\transformed\profileinstaller-1.3.0\AndroidManifest.xml:47:25-85
-98            </intent-filter>
-99            <intent-filter>
-99-->[androidx.profileinstaller:profileinstaller:1.3.0] C:\Users\packsealsTech\.gradle\caches\8.13\transforms\dac026611e494124e2f9ae76190a7245\transformed\profileinstaller-1.3.0\AndroidManifest.xml:49:13-51:29
-100                <action android:name="androidx.profileinstaller.action.BENCHMARK_OPERATION" />
-100-->[androidx.profileinstaller:profileinstaller:1.3.0] C:\Users\packsealsTech\.gradle\caches\8.13\transforms\dac026611e494124e2f9ae76190a7245\transformed\profileinstaller-1.3.0\AndroidManifest.xml:50:17-95
-100-->[androidx.profileinstaller:profileinstaller:1.3.0] C:\Users\packsealsTech\.gradle\caches\8.13\transforms\dac026611e494124e2f9ae76190a7245\transformed\profileinstaller-1.3.0\AndroidManifest.xml:50:25-92
-101            </intent-filter>
-102        </receiver>
-103    </application>
-104
-105</manifest>
+22        android:icon="@mipmap/ic_launcher"
+22-->C:\Project-NationG2\Packsealsind_Jewelry_RFID\app\src\main\AndroidManifest.xml:6:9-43
+23        android:label="@string/app_name"
+23-->C:\Project-NationG2\Packsealsind_Jewelry_RFID\app\src\main\AndroidManifest.xml:4:9-41
+24        android:roundIcon="@mipmap/ic_launcher_round"
+24-->C:\Project-NationG2\Packsealsind_Jewelry_RFID\app\src\main\AndroidManifest.xml:7:9-54
+25        android:supportsRtl="true"
+25-->C:\Project-NationG2\Packsealsind_Jewelry_RFID\app\src\main\AndroidManifest.xml:5:9-35
+26        android:testOnly="true"
+27        android:theme="@style/Theme.JewelryRfid" >
+27-->C:\Project-NationG2\Packsealsind_Jewelry_RFID\app\src\main\AndroidManifest.xml:8:9-49
+28        <provider
+29            android:name="androidx.core.content.FileProvider"
+29-->C:\Project-NationG2\Packsealsind_Jewelry_RFID\app\src\main\AndroidManifest.xml:10:13-62
+30            android:authorities="com.packseals.jewelryrfid.fileprovider"
+30-->C:\Project-NationG2\Packsealsind_Jewelry_RFID\app\src\main\AndroidManifest.xml:11:13-64
+31            android:exported="false"
+31-->C:\Project-NationG2\Packsealsind_Jewelry_RFID\app\src\main\AndroidManifest.xml:12:13-37
+32            android:grantUriPermissions="true" >
+32-->C:\Project-NationG2\Packsealsind_Jewelry_RFID\app\src\main\AndroidManifest.xml:13:13-47
+33            <meta-data
+33-->C:\Project-NationG2\Packsealsind_Jewelry_RFID\app\src\main\AndroidManifest.xml:14:13-16:54
+34                android:name="android.support.FILE_PROVIDER_PATHS"
+34-->C:\Project-NationG2\Packsealsind_Jewelry_RFID\app\src\main\AndroidManifest.xml:15:17-67
+35                android:resource="@xml/file_paths" />
+35-->C:\Project-NationG2\Packsealsind_Jewelry_RFID\app\src\main\AndroidManifest.xml:16:17-51
+36        </provider>
+37
+38        <activity
+38-->C:\Project-NationG2\Packsealsind_Jewelry_RFID\app\src\main\AndroidManifest.xml:18:9-20:40
+39            android:name="com.packseals.jewelryrfid.ui.ReportsActivity"
+39-->C:\Project-NationG2\Packsealsind_Jewelry_RFID\app\src\main\AndroidManifest.xml:19:13-47
+40            android:exported="false" />
+40-->C:\Project-NationG2\Packsealsind_Jewelry_RFID\app\src\main\AndroidManifest.xml:20:13-37
+41        <activity
+41-->C:\Project-NationG2\Packsealsind_Jewelry_RFID\app\src\main\AndroidManifest.xml:21:9-23:40
+42            android:name="com.packseals.jewelryrfid.ui.OperationsActivity"
+42-->C:\Project-NationG2\Packsealsind_Jewelry_RFID\app\src\main\AndroidManifest.xml:22:13-50
+43            android:exported="false" />
+43-->C:\Project-NationG2\Packsealsind_Jewelry_RFID\app\src\main\AndroidManifest.xml:23:13-37
+44        <activity
+44-->C:\Project-NationG2\Packsealsind_Jewelry_RFID\app\src\main\AndroidManifest.xml:24:9-26:40
+45            android:name="com.packseals.jewelryrfid.ui.SettingsActivity"
+45-->C:\Project-NationG2\Packsealsind_Jewelry_RFID\app\src\main\AndroidManifest.xml:25:13-48
+46            android:exported="false" />
+46-->C:\Project-NationG2\Packsealsind_Jewelry_RFID\app\src\main\AndroidManifest.xml:26:13-37
+47        <activity
+47-->C:\Project-NationG2\Packsealsind_Jewelry_RFID\app\src\main\AndroidManifest.xml:27:9-29:40
+48            android:name="com.packseals.jewelryrfid.ui.InventoryActivity"
+48-->C:\Project-NationG2\Packsealsind_Jewelry_RFID\app\src\main\AndroidManifest.xml:28:13-49
+49            android:exported="false" />
+49-->C:\Project-NationG2\Packsealsind_Jewelry_RFID\app\src\main\AndroidManifest.xml:29:13-37
+50        <activity
+50-->C:\Project-NationG2\Packsealsind_Jewelry_RFID\app\src\main\AndroidManifest.xml:30:9-32:40
+51            android:name="com.packseals.jewelryrfid.ui.JewelryActivity"
+51-->C:\Project-NationG2\Packsealsind_Jewelry_RFID\app\src\main\AndroidManifest.xml:31:13-47
+52            android:exported="false" />
+52-->C:\Project-NationG2\Packsealsind_Jewelry_RFID\app\src\main\AndroidManifest.xml:32:13-37
+53        <activity
+53-->C:\Project-NationG2\Packsealsind_Jewelry_RFID\app\src\main\AndroidManifest.xml:33:9-35:40
+54            android:name="com.packseals.jewelryrfid.ui.MainActivity"
+54-->C:\Project-NationG2\Packsealsind_Jewelry_RFID\app\src\main\AndroidManifest.xml:34:13-44
+55            android:exported="false" />
+55-->C:\Project-NationG2\Packsealsind_Jewelry_RFID\app\src\main\AndroidManifest.xml:35:13-37
+56        <activity
+56-->C:\Project-NationG2\Packsealsind_Jewelry_RFID\app\src\main\AndroidManifest.xml:36:9-43:20
+57            android:name="com.packseals.jewelryrfid.ui.LoginActivity"
+57-->C:\Project-NationG2\Packsealsind_Jewelry_RFID\app\src\main\AndroidManifest.xml:37:13-45
+58            android:exported="true" >
+58-->C:\Project-NationG2\Packsealsind_Jewelry_RFID\app\src\main\AndroidManifest.xml:38:13-36
+59            <intent-filter>
+59-->C:\Project-NationG2\Packsealsind_Jewelry_RFID\app\src\main\AndroidManifest.xml:39:13-42:29
+60                <action android:name="android.intent.action.MAIN" />
+60-->C:\Project-NationG2\Packsealsind_Jewelry_RFID\app\src\main\AndroidManifest.xml:40:17-69
+60-->C:\Project-NationG2\Packsealsind_Jewelry_RFID\app\src\main\AndroidManifest.xml:40:25-66
+61
+62                <category android:name="android.intent.category.LAUNCHER" />
+62-->C:\Project-NationG2\Packsealsind_Jewelry_RFID\app\src\main\AndroidManifest.xml:41:17-77
+62-->C:\Project-NationG2\Packsealsind_Jewelry_RFID\app\src\main\AndroidManifest.xml:41:27-74
+63            </intent-filter>
+64        </activity>
+65
+66        <provider
+66-->[androidx.emoji2:emoji2:1.2.0] C:\Users\packsealsTech\.gradle\caches\8.13\transforms\4d2453fdc4c3c668e840984901fbd925\transformed\emoji2-1.2.0\AndroidManifest.xml:24:9-32:20
+67            android:name="androidx.startup.InitializationProvider"
+67-->[androidx.emoji2:emoji2:1.2.0] C:\Users\packsealsTech\.gradle\caches\8.13\transforms\4d2453fdc4c3c668e840984901fbd925\transformed\emoji2-1.2.0\AndroidManifest.xml:25:13-67
+68            android:authorities="com.packseals.jewelryrfid.androidx-startup"
+68-->[androidx.emoji2:emoji2:1.2.0] C:\Users\packsealsTech\.gradle\caches\8.13\transforms\4d2453fdc4c3c668e840984901fbd925\transformed\emoji2-1.2.0\AndroidManifest.xml:26:13-68
+69            android:exported="false" >
+69-->[androidx.emoji2:emoji2:1.2.0] C:\Users\packsealsTech\.gradle\caches\8.13\transforms\4d2453fdc4c3c668e840984901fbd925\transformed\emoji2-1.2.0\AndroidManifest.xml:27:13-37
+70            <meta-data
+70-->[androidx.emoji2:emoji2:1.2.0] C:\Users\packsealsTech\.gradle\caches\8.13\transforms\4d2453fdc4c3c668e840984901fbd925\transformed\emoji2-1.2.0\AndroidManifest.xml:29:13-31:52
+71                android:name="androidx.emoji2.text.EmojiCompatInitializer"
+71-->[androidx.emoji2:emoji2:1.2.0] C:\Users\packsealsTech\.gradle\caches\8.13\transforms\4d2453fdc4c3c668e840984901fbd925\transformed\emoji2-1.2.0\AndroidManifest.xml:30:17-75
+72                android:value="androidx.startup" />
+72-->[androidx.emoji2:emoji2:1.2.0] C:\Users\packsealsTech\.gradle\caches\8.13\transforms\4d2453fdc4c3c668e840984901fbd925\transformed\emoji2-1.2.0\AndroidManifest.xml:31:17-49
+73            <meta-data
+73-->[androidx.lifecycle:lifecycle-process:2.7.0] C:\Users\packsealsTech\.gradle\caches\8.13\transforms\21741741436e0d7e812f4454b0c3c886\transformed\lifecycle-process-2.7.0\AndroidManifest.xml:29:13-31:52
+74                android:name="androidx.lifecycle.ProcessLifecycleInitializer"
+74-->[androidx.lifecycle:lifecycle-process:2.7.0] C:\Users\packsealsTech\.gradle\caches\8.13\transforms\21741741436e0d7e812f4454b0c3c886\transformed\lifecycle-process-2.7.0\AndroidManifest.xml:30:17-78
+75                android:value="androidx.startup" />
+75-->[androidx.lifecycle:lifecycle-process:2.7.0] C:\Users\packsealsTech\.gradle\caches\8.13\transforms\21741741436e0d7e812f4454b0c3c886\transformed\lifecycle-process-2.7.0\AndroidManifest.xml:31:17-49
+76            <meta-data
+76-->[androidx.profileinstaller:profileinstaller:1.3.0] C:\Users\packsealsTech\.gradle\caches\8.13\transforms\dac026611e494124e2f9ae76190a7245\transformed\profileinstaller-1.3.0\AndroidManifest.xml:29:13-31:52
+77                android:name="androidx.profileinstaller.ProfileInstallerInitializer"
+77-->[androidx.profileinstaller:profileinstaller:1.3.0] C:\Users\packsealsTech\.gradle\caches\8.13\transforms\dac026611e494124e2f9ae76190a7245\transformed\profileinstaller-1.3.0\AndroidManifest.xml:30:17-85
+78                android:value="androidx.startup" />
+78-->[androidx.profileinstaller:profileinstaller:1.3.0] C:\Users\packsealsTech\.gradle\caches\8.13\transforms\dac026611e494124e2f9ae76190a7245\transformed\profileinstaller-1.3.0\AndroidManifest.xml:31:17-49
+79        </provider>
+80
+81        <service
+81-->[androidx.room:room-runtime:2.6.1] C:\Users\packsealsTech\.gradle\caches\8.13\transforms\fb16c9c2735d47120834c0f771e9c004\transformed\room-runtime-2.6.1\AndroidManifest.xml:24:9-28:63
+82            android:name="androidx.room.MultiInstanceInvalidationService"
+82-->[androidx.room:room-runtime:2.6.1] C:\Users\packsealsTech\.gradle\caches\8.13\transforms\fb16c9c2735d47120834c0f771e9c004\transformed\room-runtime-2.6.1\AndroidManifest.xml:25:13-74
+83            android:directBootAware="true"
+83-->[androidx.room:room-runtime:2.6.1] C:\Users\packsealsTech\.gradle\caches\8.13\transforms\fb16c9c2735d47120834c0f771e9c004\transformed\room-runtime-2.6.1\AndroidManifest.xml:26:13-43
+84            android:exported="false" />
+84-->[androidx.room:room-runtime:2.6.1] C:\Users\packsealsTech\.gradle\caches\8.13\transforms\fb16c9c2735d47120834c0f771e9c004\transformed\room-runtime-2.6.1\AndroidManifest.xml:27:13-37
+85
+86        <receiver
+86-->[androidx.profileinstaller:profileinstaller:1.3.0] C:\Users\packsealsTech\.gradle\caches\8.13\transforms\dac026611e494124e2f9ae76190a7245\transformed\profileinstaller-1.3.0\AndroidManifest.xml:34:9-52:20
+87            android:name="androidx.profileinstaller.ProfileInstallReceiver"
+87-->[androidx.profileinstaller:profileinstaller:1.3.0] C:\Users\packsealsTech\.gradle\caches\8.13\transforms\dac026611e494124e2f9ae76190a7245\transformed\profileinstaller-1.3.0\AndroidManifest.xml:35:13-76
+88            android:directBootAware="false"
+88-->[androidx.profileinstaller:profileinstaller:1.3.0] C:\Users\packsealsTech\.gradle\caches\8.13\transforms\dac026611e494124e2f9ae76190a7245\transformed\profileinstaller-1.3.0\AndroidManifest.xml:36:13-44
+89            android:enabled="true"
+89-->[androidx.profileinstaller:profileinstaller:1.3.0] C:\Users\packsealsTech\.gradle\caches\8.13\transforms\dac026611e494124e2f9ae76190a7245\transformed\profileinstaller-1.3.0\AndroidManifest.xml:37:13-35
+90            android:exported="true"
+90-->[androidx.profileinstaller:profileinstaller:1.3.0] C:\Users\packsealsTech\.gradle\caches\8.13\transforms\dac026611e494124e2f9ae76190a7245\transformed\profileinstaller-1.3.0\AndroidManifest.xml:38:13-36
+91            android:permission="android.permission.DUMP" >
+91-->[androidx.profileinstaller:profileinstaller:1.3.0] C:\Users\packsealsTech\.gradle\caches\8.13\transforms\dac026611e494124e2f9ae76190a7245\transformed\profileinstaller-1.3.0\AndroidManifest.xml:39:13-57
+92            <intent-filter>
+92-->[androidx.profileinstaller:profileinstaller:1.3.0] C:\Users\packsealsTech\.gradle\caches\8.13\transforms\dac026611e494124e2f9ae76190a7245\transformed\profileinstaller-1.3.0\AndroidManifest.xml:40:13-42:29
+93                <action android:name="androidx.profileinstaller.action.INSTALL_PROFILE" />
+93-->[androidx.profileinstaller:profileinstaller:1.3.0] C:\Users\packsealsTech\.gradle\caches\8.13\transforms\dac026611e494124e2f9ae76190a7245\transformed\profileinstaller-1.3.0\AndroidManifest.xml:41:17-91
+93-->[androidx.profileinstaller:profileinstaller:1.3.0] C:\Users\packsealsTech\.gradle\caches\8.13\transforms\dac026611e494124e2f9ae76190a7245\transformed\profileinstaller-1.3.0\AndroidManifest.xml:41:25-88
+94            </intent-filter>
+95            <intent-filter>
+95-->[androidx.profileinstaller:profileinstaller:1.3.0] C:\Users\packsealsTech\.gradle\caches\8.13\transforms\dac026611e494124e2f9ae76190a7245\transformed\profileinstaller-1.3.0\AndroidManifest.xml:43:13-45:29
+96                <action android:name="androidx.profileinstaller.action.SKIP_FILE" />
+96-->[androidx.profileinstaller:profileinstaller:1.3.0] C:\Users\packsealsTech\.gradle\caches\8.13\transforms\dac026611e494124e2f9ae76190a7245\transformed\profileinstaller-1.3.0\AndroidManifest.xml:44:17-85
+96-->[androidx.profileinstaller:profileinstaller:1.3.0] C:\Users\packsealsTech\.gradle\caches\8.13\transforms\dac026611e494124e2f9ae76190a7245\transformed\profileinstaller-1.3.0\AndroidManifest.xml:44:25-82
+97            </intent-filter>
+98            <intent-filter>
+98-->[androidx.profileinstaller:profileinstaller:1.3.0] C:\Users\packsealsTech\.gradle\caches\8.13\transforms\dac026611e494124e2f9ae76190a7245\transformed\profileinstaller-1.3.0\AndroidManifest.xml:46:13-48:29
+99                <action android:name="androidx.profileinstaller.action.SAVE_PROFILE" />
+99-->[androidx.profileinstaller:profileinstaller:1.3.0] C:\Users\packsealsTech\.gradle\caches\8.13\transforms\dac026611e494124e2f9ae76190a7245\transformed\profileinstaller-1.3.0\AndroidManifest.xml:47:17-88
+99-->[androidx.profileinstaller:profileinstaller:1.3.0] C:\Users\packsealsTech\.gradle\caches\8.13\transforms\dac026611e494124e2f9ae76190a7245\transformed\profileinstaller-1.3.0\AndroidManifest.xml:47:25-85
+100            </intent-filter>
+101            <intent-filter>
+101-->[androidx.profileinstaller:profileinstaller:1.3.0] C:\Users\packsealsTech\.gradle\caches\8.13\transforms\dac026611e494124e2f9ae76190a7245\transformed\profileinstaller-1.3.0\AndroidManifest.xml:49:13-51:29
+102                <action android:name="androidx.profileinstaller.action.BENCHMARK_OPERATION" />
+102-->[androidx.profileinstaller:profileinstaller:1.3.0] C:\Users\packsealsTech\.gradle\caches\8.13\transforms\dac026611e494124e2f9ae76190a7245\transformed\profileinstaller-1.3.0\AndroidManifest.xml:50:17-95
+102-->[androidx.profileinstaller:profileinstaller:1.3.0] C:\Users\packsealsTech\.gradle\caches\8.13\transforms\dac026611e494124e2f9ae76190a7245\transformed\profileinstaller-1.3.0\AndroidManifest.xml:50:25-92
+103            </intent-filter>
+104        </receiver>
+105    </application>
+106
+107</manifest>

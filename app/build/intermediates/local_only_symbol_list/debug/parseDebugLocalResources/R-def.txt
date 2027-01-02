@@ -3,9 +3,11 @@ local
 color brand_primary
 color brand_primary_dark
 color brand_secondary
+color ic_launcher_background
 color ink
 color muted
 color screen_background
+drawable ic_launcher_background
 id authError
 id cancelEdit
 id catalogList
@@ -101,6 +103,9 @@ layout activity_main
 layout activity_operations
 layout activity_reports
 layout activity_settings
+mipmap ic_launcher
+mipmap ic_launcher_foreground
+mipmap ic_launcher_round
 string app_name
 style Theme.JewelryRfid
 xml file_paths

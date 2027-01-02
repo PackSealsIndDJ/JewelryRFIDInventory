@@ -1,18 +1,18 @@
-#Mon Dec 28 17:07:27 IST 2026
-base.0=C\:\\Users\\packsealsTech\\.copilot\\copilot-worktrees\\Packsealsind_Jewelry_RFID\\packsealsinddj-effective-disco\\app\\build\\intermediates\\dex\\debug\\mergeExtDexDebug\\classes.dex
-base.1=C\:\\Users\\packsealsTech\\.copilot\\copilot-worktrees\\Packsealsind_Jewelry_RFID\\packsealsinddj-effective-disco\\app\\build\\intermediates\\dex\\debug\\mergeProjectDexDebug\\0\\classes.dex
-base.2=C\:\\Users\\packsealsTech\\.copilot\\copilot-worktrees\\Packsealsind_Jewelry_RFID\\packsealsinddj-effective-disco\\app\\build\\intermediates\\dex\\debug\\mergeProjectDexDebug\\12\\classes.dex
-base.3=C\:\\Users\\packsealsTech\\.copilot\\copilot-worktrees\\Packsealsind_Jewelry_RFID\\packsealsinddj-effective-disco\\app\\build\\intermediates\\dex\\debug\\mergeExtDexDebug\\classes2.dex
-base.4=C\:\\Users\\packsealsTech\\.copilot\\copilot-worktrees\\Packsealsind_Jewelry_RFID\\packsealsinddj-effective-disco\\app\\build\\intermediates\\dex\\debug\\mergeProjectDexDebug\\14\\classes.dex
-base.5=C\:\\Users\\packsealsTech\\.copilot\\copilot-worktrees\\Packsealsind_Jewelry_RFID\\packsealsinddj-effective-disco\\app\\build\\intermediates\\dex\\debug\\mergeProjectDexDebug\\3\\classes.dex
-base.6=C\:\\Users\\packsealsTech\\.copilot\\copilot-worktrees\\Packsealsind_Jewelry_RFID\\packsealsinddj-effective-disco\\app\\build\\intermediates\\dex\\debug\\mergeProjectDexDebug\\8\\classes.dex
+#Sat Jan 02 13:44:37 IST 2027
+base.0=C\:\\Project-NationG2\\Packsealsind_Jewelry_RFID\\app\\build\\intermediates\\dex\\debug\\mergeExtDexDebug\\classes.dex
+base.1=C\:\\Project-NationG2\\Packsealsind_Jewelry_RFID\\app\\build\\intermediates\\dex\\debug\\mergeProjectDexDebug\\0\\classes.dex
+base.2=C\:\\Project-NationG2\\Packsealsind_Jewelry_RFID\\app\\build\\intermediates\\dex\\debug\\mergeProjectDexDebug\\12\\classes.dex
+base.3=C\:\\Project-NationG2\\Packsealsind_Jewelry_RFID\\app\\build\\intermediates\\dex\\debug\\mergeProjectDexDebug\\14\\classes.dex
+base.4=C\:\\Project-NationG2\\Packsealsind_Jewelry_RFID\\app\\build\\intermediates\\dex\\debug\\mergeProjectDexDebug\\3\\classes.dex
+base.5=C\:\\Project-NationG2\\Packsealsind_Jewelry_RFID\\app\\build\\intermediates\\dex\\debug\\mergeProjectDexDebug\\8\\classes.dex
+base.6=C\:\\Project-NationG2\\Packsealsind_Jewelry_RFID\\app\\build\\intermediates\\dex\\debug\\mergeExtDexDebug\\classes2.dex
 path.0=classes.dex
 path.1=0/classes.dex
 path.2=12/classes.dex
-path.3=classes2.dex
-path.4=14/classes.dex
-path.5=3/classes.dex
-path.6=8/classes.dex
+path.3=14/classes.dex
+path.4=3/classes.dex
+path.5=8/classes.dex
+path.6=classes2.dex
 renamed.0=classes.dex
 renamed.1=classes2.dex
 renamed.2=classes3.dex

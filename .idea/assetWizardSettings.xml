@@ -79,7 +79,8 @@
                                             <option name="values">
                                               <map>
                                                 <entry key="color" value="000000" />
-                                                <entry key="imagePath" value="C:\Users\packsealsTech\Desktop\Packseals_Apk_Logo\Jewelry_Inventory_Logo.jpeg" />
+                                                <entry key="imagePath" value="C:\Users\packsealsTech\Desktop\Packseals_Apk_Logo\Packsealsind-JewelleryII.png" />
+                                                <entry key="scalingPercent" value="68" />
                                               </map>
                                             </option>
                                           </PersistentState>
@@ -153,6 +154,12 @@
                                       </entry>
                                     </map>
                                   </option>
+                                  <option name="values">
+                                    <map>
+                                      <entry key="backgroundAssetType" value="COLOR" />
+                                      <entry key="backgroundColor" value="fafdfc" />
+                                    </map>
+                                  </option>
                                 </PersistentState>
                               </value>
                             </entry>
@@ -179,7 +186,7 @@
                                             <option name="values">
                                               <map>
                                                 <entry key="color" value="000000" />
-                                                <entry key="imagePath" value="C:\Users\packsealsTech\Desktop\Packseals_Apk_Logo\Jewelry_Inventory_Logo.jpeg" />
+                                                <entry key="imagePath" value="C:\Users\packsealsTech\Desktop\Packseals_Apk_Logo\Packsealsind-JewelleryII.png" />
                                               </map>
                                             </option>
                                           </PersistentState>
@@ -212,7 +219,7 @@
                                   <option name="values">
                                     <map>
                                       <entry key="assetType" value="IMAGE" />
-                                      <entry key="imageAsset" value="C:\Users\packsealsTech\Desktop\Packseals_Apk_Logo\Jewelry_Inventory_Logo.jpeg" />
+                                      <entry key="imageAsset" value="C:\Users\packsealsTech\Desktop\Packseals_Apk_Logo\Packsealsind-JewelleryII.png" />
                                     </map>
                                   </option>
                                 </PersistentState>
@@ -337,11 +344,6 @@
                                 </PersistentState>
                               </value>
                             </entry>
-                          </map>
-                        </option>
-                        <option name="values">
-                          <map>
-                            <entry key="outputIconType" value="LAUNCHER_LEGACY" />
                           </map>
                         </option>
                       </PersistentState>
